@@ -1,31 +1,42 @@
-# xrskel
+<div align="center">
 
-息壤（[`xirang`](https://github.com/Tape-Out/xirang)）建新仓用的模板。
-`ran new <name> -t <template>` 从这里铺骨架；模板随息壤发版自动带上最新的一份。
+<h1>xrskel</h1>
 
-| 模板 | 用在哪 |
-| :--: | :-- |
-| `ip/regmap` | 外设 IP，带寄存器图 |
-| `ip/plain` | 外设 IP，控制口不对外露 |
-| `lib` | 库，只贡献源码 |
-| `asm` | 装配，有 `instances` |
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3.0-4C6A92?style=flat-square"></a>
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-## 两条落盘规矩
+<sub>Repository scaffolding templates for Tape-Out IP blocks, libraries, and SoC assemblies.</sub>
 
-`.in` 后缀落盘时脱掉，路径里 `dot.` 开头的那一段还原成 `.`。两者都是为了让模板
-在这个仓里不被当成真货：`ip.yaml` 会被发现成包，`.github/` 会触发组织的门禁。
+</div>
 
-占位符写成 `{{name}}`，前面带 `$` 的不算（那是 GitHub Actions）。可用的有
-`name` `Name` `NAME` `org` `year`。
+<hr>
 
-## License
+<h3>Templates</h3>
 
-任选其一：
+<div align="center">
+<table>
+<tr><th align="center" valign="middle"><small>Template</small></th><th align="center" valign="middle"><small>Target</small></th></tr>
+<tr><td align="center" valign="middle"><small><code>ip/regmap</code></small></td><td align="center" valign="middle"><small>Bluespec peripheral IP with generated register map and APB4 wrapper</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>ip/plain</code></small></td><td align="center" valign="middle"><small>Bluespec IP without an external register interface</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>ip/blackbox</code></small></td><td align="center" valign="middle"><small>Foreign RTL wrapper integrating external Verilog/SystemVerilog modules</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>lib</code></small></td><td align="center" valign="middle"><small>Shared Bluespec interface and utility library package</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>asm</code></small></td><td align="center" valign="middle"><small>SoC assembly manifest connecting existing IPs over a bus fabric</small></td></tr>
+</table>
+</div>
 
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
+<hr>
 
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
+<h3>Usage</h3>
 
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+```console
+$ ran new mytimer -t ip/regmap
+$ ran new mysoc -t asm
+```
+
+<hr>
+
+<h3>License</h3>
+
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).

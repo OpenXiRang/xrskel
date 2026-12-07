@@ -1,42 +1,27 @@
-# {{name}}
+<div align="center">
 
-One sentence saying what this block does.
+<h1>{{name}}</h1>
 
-![maturity](https://img.shields.io/badge/maturity-planned-lightgrey) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-4C6A92?style=flat-square"></a>
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Part of the [Tape-Out]({{org}}) IP library: Bluespec IP over the bus-neutral contracts in
-[`hwcore`]({{org}}/hwcore), assembled by [`xirang`]({{org}}/xirang). Maturity runs
-`planned` -> `simulated` -> `fpga-proven` -> `asic-ready` -> `silicon-proven`.
+<sub>Parameterized Bluespec peripheral IP with generated register map.</sub>
 
-## Status
+</div>
 
-Planned. The skeleton implements a scratch register mirrored to a read-only register while
-enabled, so that generation, type checking and the register consistency test all have
-something real to run against. Replace it.
+<hr>
 
-## Parameters
+<h3>Usage</h3>
 
-| Parameter | Range | Meaning |
-| :--: | :--: | :-- |
-| `dataWidth` | 1 to 32 | width of `data` and `mirror` |
-| `invert` | bool | mirror the complement |
+```console
+$ ran lint {{name}}
+$ ran test {{name}}
+```
 
-## Registers
+<hr>
 
-| Offset | Register | Contents |
-| :--: | :-- | :-- |
-| 0x00 | `ctrl` | bit 0 enables the mirror |
-| 0x04 | `data` | value written by software |
-| 0x08 | `mirror` | `data` while enabled, zero otherwise |
+<h3>License</h3>
 
-## License
-
-任选其一：
-
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
-
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
-
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
