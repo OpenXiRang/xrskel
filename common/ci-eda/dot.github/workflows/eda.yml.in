@@ -1,0 +1,8 @@
+name: eda
+on: [workflow_dispatch]
+jobs:
+  eda:
+    uses: Tape-Out/.github/.github/workflows/eda-sim.yml@main
+    with:
+      verilator: true
+      test_cmd: ran test {{name}}

@@ -10,6 +10,9 @@ rules:
 
 includes:
   base: common/base
+  ci-eda: common/ci-eda
+  ci-mlvp: common/ci-mlvp
+  ci-os: common/ci-os
 
 templates:
   ip/regmap:
