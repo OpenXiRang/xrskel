@@ -5,4 +5,4 @@ on:
   workflow_dispatch:
 jobs:
   os:
-    uses: Tape-Out/.github/.github/workflows/os-matrix.yml@main
+    uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main

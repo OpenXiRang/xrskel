@@ -40,3 +40,8 @@ templates:
     title: 装配
     hint: 有 instances，自己不带 RTL
     include: [base]
+  target:
+    group: target
+    title: 物理目标提供者
+    hint: PDK、FPGA 或仿真目标，提供 TechABI 与 PriceABI
+    include: [base]

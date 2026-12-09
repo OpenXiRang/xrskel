@@ -1,0 +1,17 @@
+name: {{name}}
+version: 0.1.0
+spec: '2.0'
+kind: target
+identity:
+  slug: {{name}}-openxirang
+  display_name: {{Name}}
+  summary: Physical target provider implementing TechABI sockets and PriceABI tables.
+  category: target
+  maturity: planned
+provides:
+- tech.sram
+- tech.pad
+- tech.clk
+- tech.pwr
+- tech.phy
+- tech.flow

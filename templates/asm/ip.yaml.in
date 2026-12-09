@@ -1,8 +1,9 @@
 name: {{name}}
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
+mode: waist
 identity:
-  slug: {{name}}-tapeout
+  slug: {{name}}-openxirang
   display_name: {{Name}}
   summary: One sentence saying what this assembly is for.
   category: soc

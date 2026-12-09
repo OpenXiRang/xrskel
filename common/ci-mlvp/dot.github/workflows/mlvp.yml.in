@@ -2,6 +2,6 @@ name: mlvp
 on: [workflow_dispatch]
 jobs:
   mlvp:
-    uses: Tape-Out/.github/.github/workflows/mlvp-verify.yml@main
+    uses: OpenXiRang/.github/.github/workflows/mlvp-verify.yml@main
     with:
       funcov: true
