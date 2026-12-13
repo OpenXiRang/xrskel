@@ -1,6 +1,7 @@
 name: {{name}}
 version: 0.1.0
 spec: '2.0'
+layer: L4
 kind: ip
 mode: waist
 lang: bsv
@@ -43,4 +44,4 @@ emit:
   - name: pins
     type: {{Name}}Pins
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1

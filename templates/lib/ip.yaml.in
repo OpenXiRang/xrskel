@@ -1,6 +1,7 @@
 name: {{name}}
 version: 0.1.0
 spec: '2.0'
+layer: L2
 kind: library
 lang: bsv
 identity:
@@ -10,4 +11,4 @@ identity:
   category: infrastructure
   maturity: planned
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1

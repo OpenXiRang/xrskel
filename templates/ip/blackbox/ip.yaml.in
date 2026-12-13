@@ -1,6 +1,7 @@
 name: {{name}}
 version: 0.1.0
 spec: '2.0'
+layer: L4
 kind: ip
 mode: universal
 lang: verilog

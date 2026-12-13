@@ -1,6 +1,7 @@
 name: {{name}}
 version: 0.1.0
 spec: '2.0'
+layer: X-Target
 kind: target
 identity:
   slug: {{name}}-openxirang
@@ -15,3 +16,5 @@ provides:
 - tech.pwr
 - tech.phy
 - tech.flow
+deps:
+  xrabi: ^0.1

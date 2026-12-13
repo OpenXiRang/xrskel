@@ -1,6 +1,7 @@
 name: {{name}}
 version: 0.1.0
 spec: '2.0'
+layer: L6
 mode: waist
 identity:
   slug: {{name}}-openxirang
@@ -18,6 +19,7 @@ instances:
     bidir: false
   addr: 0x10000000
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
   amba: ^0.1
   gpio: ^0.1
