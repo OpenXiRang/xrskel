@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  templates:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: '3.14'
+      - name: Scaffold and lint all 6 templates via xirang
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
+          rm -rf /tmp/xirang/packages/xirang/src/xirang/skel
+          ln -s "$PWD" /tmp/xirang/packages/xirang/src/xirang/skel
+          uv sync --project /tmp/xirang --all-packages
+
+          mkdir -p /tmp/skel_ws
+          for dep in xrabi xrchan xrmath xbar amba; do
+            git clone --depth 1 "https://github.com/OpenXiRang/$dep" "/tmp/skel_ws/$dep"
+          done
+          git clone --depth 1 https://github.com/OpenXiRang/ipsys /tmp/ipsys
+          ln -s /tmp/ipsys/packages/gpio /tmp/skel_ws/gpio
+
+          UV_RUN="uv run --project /tmp/xirang"
+          $UV_RUN ran new --list
+
+          declare -A TPLS=(
+            [demoasm]="asm"
+            [demobb]="ip/blackbox"
+            [demoplain]="ip/plain"
+            [demoreg]="ip/regmap"
+            [demolib]="lib"
+            [demotgt]="target"
+          )
+          for pkg in "${!TPLS[@]}"; do
+            tpl="${TPLS[$pkg]}"
+            (cd /tmp/skel_ws && $UV_RUN ran new "$pkg" -t "$tpl" --vcs none)
+            for req in ip.yaml README.md LICENSE-MIT LICENSE-APACHE LICENSE-MULAN; do
+              test -f "/tmp/skel_ws/$pkg/$req"
+            done
+          done
+
+          $UV_RUN ran -p /tmp/skel_ws lock demoasm
+          for pkg in demoasm demobb demoplain demoreg demolib demotgt; do
+            $UV_RUN ran -p /tmp/skel_ws lint "$pkg"
+          done

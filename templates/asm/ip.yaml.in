@@ -22,7 +22,7 @@ deps:
   xrabi: ^0.1
   xrchan: ^0.1
   amba: ^0.1
-  gpio: ^0.1
+  gpio: ^0.2
 sched:
   sigma:
     ctrl:
