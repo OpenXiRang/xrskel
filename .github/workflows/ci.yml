@@ -19,9 +19,9 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
-          rm -rf /tmp/xirang/packages/xirang/src/xirang/skel
-          ln -s "$PWD" /tmp/xirang/packages/xirang/src/xirang/skel
-          uv sync --project /tmp/xirang --all-packages
+          rm -rf /tmp/xirang/src/xirang/skel
+          ln -s "$PWD" /tmp/xirang/src/xirang/skel
+          uv sync --project /tmp/xirang
 
           mkdir -p /tmp/skel_ws
           for dep in xrabi xrchan xrmath xbar amba; do
